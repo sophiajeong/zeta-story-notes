@@ -9,8 +9,8 @@ export function dialogueOnly(text) {
     .trim();
 }
 
-/** 🎲 전개 카드로 보낸 장면 지시문인지 (괄호로 감싼 OOC) */
-export const isDirective = (text) => /^\(전개 요청/.test(text.trim());
+/** 스토리 노트가 넣어준 지시문인지 (전개 카드 · 기억 되살리기 · 상황 정리, 괄호로 감싼 OOC) */
+export const isDirective = (text) => /^\((전개 요청|기억해줘|상황 정리 요청)/.test(text.trim());
 
 export function truncate(text, max = 120) {
   const t = text.replace(/\s+/g, ' ').trim();

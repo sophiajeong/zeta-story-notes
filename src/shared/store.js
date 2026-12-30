@@ -157,3 +157,32 @@ export async function listRooms() {
 export async function deleteRoom(roomId) {
   await chrome.storage.local.remove(roomKey(roomId));
 }
+
+// ---------- v1.1: 기억 노트 · 진단 태그 · 관계 단계 ----------
+//   memories:  [{ id, text, createdAt, entryId? }]          // 🧷 AI가 잊으면 안 되는 설정
+//   flags:     [{ id, type, entryId, speaker, text, at }]   // ⚑ 유저가 직접 표시한 문제 (4분류)
+//   relations: { [인물]: { route, stage, log[] } }           // 💞 관계 단계 + 계기 대사
+//   alerted:   [entryId]                                    // 실시간 알림을 이미 띄운 대사
+
+export function addMemory(room, text, entryId = null, now = Date.now()) {
+  const t = (text || '').trim();
+  if (!t) return room;
+  const memories = room.memories || [];
+  if (memories.some((m) => m.text === t)) return room;
+  return { ...room, memories: [...memories, { id: `m${now}`, text: t, entryId, createdAt: now }] };
+}
+
+export function removeMemory(room, memoryId) {
+  return { ...room, memories: (room.memories || []).filter((m) => m.id !== memoryId) };
+}
+
+/** 같은 대사에 같은 유형을 다시 표시하면 해제(토글) */
+export function toggleFlag(room, type, entry, now = Date.now()) {
+  const flags = room.flags || [];
+  const id = `${entry.id}:${type}`;
+  if (flags.some((f) => f.id === id)) return { ...room, flags: flags.filter((f) => f.id !== id) };
+  return {
+    ...room,
+    flags: [...flags, { id, type, entryId: entry.id, speaker: entry.speaker, text: entry.text, at: now }],
+  };
+}
