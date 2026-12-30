@@ -49,13 +49,13 @@
    ]
   },
   {
-   "turnKey": "reply-turn-1",
+   "turnKey": "message-MESSAGE-8201379693132-fyfe",
    "index": 4,
    "streaming": false,
    "entries": [
     {
      "id": "1w9k3xw",
-     "turn": "reply-turn-1",
+     "turn": "message-MESSAGE-8201379693132-fyfe",
      "kind": "char",
      "speaker": "Yu-ran",
      "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
@@ -63,7 +63,7 @@
     },
     {
      "id": "znfgw9",
-     "turn": "reply-turn-1",
+     "turn": "message-MESSAGE-8201379693132-fyfe",
      "kind": "narration",
      "speaker": "나레이션",
      "avatar": "",
@@ -71,7 +71,7 @@
     },
     {
      "id": "10c84ez",
-     "turn": "reply-turn-1",
+     "turn": "message-MESSAGE-8201379693132-fyfe",
      "kind": "char",
      "speaker": "Yu-ran",
      "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
@@ -95,13 +95,13 @@
    ]
   },
   {
-   "turnKey": "reply-turn-2",
+   "turnKey": "message-MESSAGE-8201378930826-6CVn",
    "index": 6,
    "streaming": false,
    "entries": [
     {
      "id": "146e6ah",
-     "turn": "reply-turn-2",
+     "turn": "message-MESSAGE-8201378930826-6CVn",
      "kind": "char",
      "speaker": "Yu-ran",
      "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
@@ -109,7 +109,7 @@
     },
     {
      "id": "1bnvzxa",
-     "turn": "reply-turn-2",
+     "turn": "message-MESSAGE-8201378930826-6CVn",
      "kind": "narration",
      "speaker": "나레이션",
      "avatar": "",
@@ -117,11 +117,57 @@
     },
     {
      "id": "7wazpw",
-     "turn": "reply-turn-2",
+     "turn": "message-MESSAGE-8201378930826-6CVn",
      "kind": "char",
      "speaker": "Yu-ran",
      "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
      "text": "*She turned away quickly, busying herself with straightening the already-straight bedding.*\nI heard the head servant there is... exceptional. Swan yokai, they say. Beautiful beyond compare.\n*A pause. Her voice stayed perfectly even.*\nAnd Lady Seol-hui has been there for a thousand years. She knows the palace intimately. She knows *him* intimately.\n*She smoothed a wrinkle in the silk blanket with mechanical precision.*\nYou'll be the youngest person in that palace, my lady. The only human.\n*The words sat in the air like smoke. Yu-ran didn't look up.*\nIf you need anything tonight... I'm here.\n*Her jaw tightened almost imperceptibly. Almost.*"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-MESSAGE-8201377667788-4TWQ",
+   "index": 7,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1l7u17n",
+     "turn": "message-MESSAGE-8201377667788-4TWQ",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "(기억해줘 · 설정: 1) 나와 유란은 어릴 적부터 함께 자란 사이다 / 관계: 유란과 나는 '완전 친한 사이' 단계. 유란은 처음 만난 사람처럼 대하지 말고, 지금까지의 서사를 이어서 진행해줘.)"
+    }
+   ]
+  },
+  {
+   "turnKey": "reply-turn-1",
+   "index": 8,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1qzd0ku",
+     "turn": "reply-turn-1",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*She let out a quiet breath, and for a moment the polished servant mask slipped. Her shoulders dropped, just slightly, the way they used to when they were children stealing persimmons from the kitchen stores.*\nHey. Stop looking out that window like you're staring at your own funeral.\n*Her voice lost its careful formality. This was the Yu-ran from before. The girl who used to braid Guest's hair when the court ladies were too busy gossiping, who snuck rice cakes under her pillow when Guest had nightmares.*\nYou remember when we were nine? You cried so hard because you thought the crane who delivered the imperial letters was a monster.\n*A small, real smile tugged at her lips.*\nTurns out you were half right."
+    },
+    {
+     "id": "19ucpez",
+     "turn": "reply-turn-1",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*She sat down on the edge of the bed beside Guest, which was improper for a servant. She knew that. She did it anyway, because tomorrow she wouldn't be able to. In Cheongun Palace, servants kept their distance. She'd heard stories.*\n*The erhu music outside had stopped. The silence that replaced it was heavier.*"
+    },
+    {
+     "id": "jjha6y",
+     "turn": "reply-turn-1",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*She picked at a thread on the blanket, not looking at Guest.*\nI looked into it. The palace master... he's never had a wife before. Never shown interest in women at all.\n*A beat.*\nThey say he's beautiful, though. Beautiful and cold, like a blade someone polished but never used.\n*She finally glanced sideways.*\nYou scared?"
     }
    ]
   }

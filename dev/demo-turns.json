@@ -1,0 +1,277 @@
+{
+ "roomId": "demo-interview-cases",
+ "title": "[데모] 인터뷰 사례 재현: 학생회와 에로스",
+ "url": "https://zeta-ai.io/ko/rooms/demo-interview-cases",
+ "turns": [
+  {
+   "turnKey": "message-DEMO-000",
+   "index": 0,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "bd04oc",
+     "turn": "message-DEMO-000",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*전학 온 지 한 달. 학생회실 창가로 늦은 오후의 햇살이 들어온다.*"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-001",
+   "index": 1,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1t202gk",
+     "turn": "message-DEMO-001",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "*회의 자료를 내려놓으며* 회장, 축제 예산안 정리해 왔어."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-002",
+   "index": 2,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "yxk75s",
+     "turn": "message-DEMO-002",
+     "kind": "char",
+     "speaker": "서이준",
+     "avatar": "",
+     "text": "*안경을 고쳐 쓰며 웃는다* 역시 너밖에 없네. 한 달 만에 학생회 살림을 다 꿰고 있잖아."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-003",
+   "index": 3,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "18225nd",
+     "turn": "message-DEMO-003",
+     "kind": "char",
+     "speaker": "한도겸",
+     "avatar": "",
+     "text": "*책상에 걸터앉아* 회장이 칭찬하는 거 처음 봐. 너 진짜 대단하다?"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-004",
+   "index": 4,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "zpvwp6",
+     "turn": "message-DEMO-004",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "도겸이 너도 포스터 도와줬잖아. 우리 셋이 같이 한 거지."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-005",
+   "index": 5,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "qw57dz",
+     "turn": "message-DEMO-005",
+     "kind": "char",
+     "speaker": "서이준",
+     "avatar": "",
+     "text": "그래, 이번 축제는 우리 셋이 끝까지 같이 가는 거야."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-006",
+   "index": 6,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "12ri2gr",
+     "turn": "message-DEMO-006",
+     "kind": "char",
+     "speaker": "서이준",
+     "avatar": "",
+     "text": "*자료를 넘기다 멈칫한다* 그런데 너, 어제 옥상에서 한 얘기는 진심이었어?"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-007",
+   "index": 7,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "ma0qj8",
+     "turn": "message-DEMO-007",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "*잠시 망설이다* ...응. 진심이었어."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-008",
+   "index": 8,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "4tu87",
+     "turn": "message-DEMO-008",
+     "kind": "char",
+     "speaker": "서이준",
+     "avatar": "",
+     "text": "*갑자기 차갑게 노려보며* 너 방금 온 신입생이지? 지금부터 너한테 집착하겠어."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-009",
+   "index": 9,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1h9q7sz",
+     "turn": "message-DEMO-009",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "잠깐, 우리가 무슨 사이였지? 갑자기 왜 그래?"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-010",
+   "index": 10,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "bily5k",
+     "turn": "message-DEMO-010",
+     "kind": "char",
+     "speaker": "에로스",
+     "avatar": "",
+     "text": "*창문 틈으로 날개를 접고 들어온다* 어, 제가 다시 와버렸네요? 하하, 보고 싶어서요."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-011",
+   "index": 11,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1oxp1m5",
+     "turn": "message-DEMO-011",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "저리 가. 싫다고 했잖아."
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-012",
+   "index": 12,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "hux5a6",
+     "turn": "message-DEMO-012",
+     "kind": "char",
+     "speaker": "에로스",
+     "avatar": "",
+     "text": "*빙그르르 돌며* 어, 제가 또 다시 와버렸네요? 하하, 보고 싶어서요!"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-013",
+   "index": 13,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "akh2d",
+     "turn": "message-DEMO-013",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "응"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-014",
+   "index": 14,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1u7m9sh",
+     "turn": "message-DEMO-014",
+     "kind": "char",
+     "speaker": "에로스",
+     "avatar": "",
+     "text": "*고개를 갸웃한다* 오늘은 왜 이렇게 조용해요?"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-015",
+   "index": 15,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "9o0qv6",
+     "turn": "message-DEMO-015",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "ㅇㅇ"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-016",
+   "index": 16,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "22hx5o",
+     "turn": "message-DEMO-016",
+     "kind": "char",
+     "speaker": "한도겸",
+     "avatar": "",
+     "text": "*어색하게 웃으며* 분위기 왜 이래…?"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-DEMO-017",
+   "index": 17,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "toyx9q",
+     "turn": "message-DEMO-017",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "...그래"
+    }
+   ]
+  }
+ ]
+}

@@ -14,10 +14,11 @@
 
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="briefing" class="active">이어하기</button>
-      <button role="tab" data-tab="cast">등장인물</button>
+      <button role="tab" data-tab="cast">인물</button>
       <button role="tab" data-tab="log">대사록</button>
-      <button role="tab" data-tab="deck">전개 카드</button>
+      <button role="tab" data-tab="deck">전개</button>
       <button role="tab" data-tab="scenes">명장면</button>
+      <button role="tab" data-tab="health">진단<span id="healthBadge" class="badge"></span></button>
     </nav>
 
     <main id="view"></main>
@@ -39,12 +40,19 @@
     <div id="toast" class="toast"></div>
     <script src="chrome-mock.js"></script>
     <script type="module">
+      // 개발용: 실제 background.js를 그대로 불러와, 수집된 대화를 흘려 넣은 뒤 사이드 패널을 띄운다.
+      // ?room=demo 이면 인터뷰 사례 재현 데모 방을 연다.
       import "../src/background.js";
-      const sample = await (await fetch("sample-turns.json")).json();
-      window.__mockTab = { id: 1, url: sample.url };
-      const sender = { tab: window.__mockTab };
-      await chrome.runtime.sendMessage({ type: "ZSN_META", roomId: sample.roomId, title: sample.title, url: sample.url }, sender);
-      await chrome.runtime.sendMessage({ type: "ZSN_SYNC", turns: sample.turns }, sender);
+      const load = async (file) => (await fetch(file)).json();
+      const rooms = [await load("sample-turns.json"), await load("demo-turns.json")];
+      const pick = new URLSearchParams(location.search).get("room") === "demo" ? rooms[1] : rooms[0];
+      for (const r of [pick, ...rooms.filter((x) => x !== pick)].reverse()) {
+        const sender = { tab: { id: 1, url: r.url } };
+        await chrome.runtime.sendMessage({ type: "ZSN_META", roomId: r.roomId, title: r.title, url: r.url }, sender);
+        const res = await chrome.runtime.sendMessage({ type: "ZSN_SYNC", turns: r.turns }, sender);
+        if (res && res.alert) console.log("[실시간 알림]", JSON.stringify(res.alert));
+      }
+      window.__mockTab = { id: 1, url: pick.url };
       await import("../src/sidepanel/sidepanel.js");
     </script>
   </body>
