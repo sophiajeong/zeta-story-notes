@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "제타 스토리 노트 (Zeta Story Notes)",
+  "short_name": "스토리 노트",
+  "version": "1.0.0",
+  "description": "제타 채팅의 대사를 자동으로 기록하고, 등장인물 정리 · 이어하기 브리핑 · 명장면 카드 만들기를 제공하는 사이드 패널",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "스토리 노트 열기"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "tabs"],
+  "host_permissions": [
+    "https://zeta-ai.io/*",
+    "https://frame.pingpong.ai/*",
+    "https://image.zeta-ai.io/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "js": ["src/content/host.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "js": ["src/shared/hash.js", "src/content/parser.js", "src/content/frame.js"],
+      "css": ["src/content/frame.css"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+Z" },
+      "description": "스토리 노트 열기"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "zeta-story-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "제타(zeta-ai.io) 채팅을 위한 크롬 익스텐션: 스토리 노트",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
