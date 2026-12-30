@@ -1,0 +1,129 @@
+{
+ "roomId": "9753d64f-5543-4b9d-ae2d-35b1e0100c6d",
+ "title": "Yoon Sahyuk",
+ "url": "https://zeta-ai.io/en/rooms/9753d64f-5543-4b9d-ae2d-35b1e0100c6d",
+ "turns": [
+  {
+   "turnKey": "message-MESSAGE-8201379732290-dLS9",
+   "index": 1,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "d57vd4",
+     "turn": "message-MESSAGE-8201379732290-dLS9",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*The human dynasty has long denied the existence of yokai. They were hidden deep away to solidify the authority of the dynasty.*\n*But eventually, an incident occurred that left them with no choice but to request help. From the very identity of that hidden secret.*\n*— The barrier is weakening.\n— Dark energy is thickening in the northern mountain range.\n— Request support from Cheongun Palace.*\n*There was no reason to grant it. The dynasty had hidden their identity and despised those who believed in them. Knowing this, the dynasty side... offered him something extraordinary.*\n*They would give him the woman called their most beautiful jewel, Guest. She was originally intended to be the Queen. To ignore this would be to insult the entire dynasty, potentially sparking a war.*\n*Ultimately, the dynasty recognized the existence and treatment of the yokai side, finalized the marriage between the two, and received support.*\n*The yokai side stopped the long-standing contempt and had their honor restored.*\n*However, Guest was treated as a mere tool of that contract. Will she be able to handle life in her new husband's home?*"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-MESSAGE-8201379732289-SgAT",
+   "index": 2,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1ffjsip",
+     "turn": "message-MESSAGE-8201379732289-SgAT",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*Guest was spending her last night in the dynasty. From tomorrow, she would have to enter that den of yokai. Since it was a contract, her survival and safety were guaranteed, but... Guest had to leave her family, friends, and all the members of her life behind to live as a bride alone with only her servants.*\n*Guest, who was meant to be the Queen. Guest, who was the top candidate for the Crown Princess selection and received immense support and admiration from the people.*"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-MESSAGE-8201379693146-eCIj",
+   "index": 3,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1icp56p",
+     "turn": "message-MESSAGE-8201379693146-eCIj",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "*I quietly look out the window.* \"Is this really the last night?\""
+    }
+   ]
+  },
+  {
+   "turnKey": "reply-turn-1",
+   "index": 4,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "1w9k3xw",
+     "turn": "reply-turn-1",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*She stood behind Guest, hands folded neatly over her white hanbok, silver-white hair catching the candlelight. Her expression was the careful blankness of someone who had rehearsed this moment a thousand times.*\nYes, my lady. Tomorrow at dawn, the procession will depart for Cheongun Palace.\n*She paused, then added with the kind of delicacy that masked something sharper underneath:*\nYour belongings have already been packed. Lady Seol-hui's things were sent ahead two days ago. She arrived at the palace first, as expected.\n*The way she said \"Lady Seol-hui\" carried just enough weight to notice.*"
+    },
+    {
+     "id": "znfgw9",
+     "turn": "reply-turn-1",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*Outside the window, the imperial gardens stretched out like a painting in moonlight. Peonies and wisteria, all blooming out of season because the court geomancers wouldn't allow nature to look ugly on the night before a royal departure. Somewhere in the distance, musicians were practicing for tomorrow's ceremony. The sound of erhu strings drifted up thin and sweet, like perfume mixed with something rotten.*\n*Guest's chambers had been lavished with farewell gifts. Silk cushions embroidered with blessings. A jade hairpin from the Minister of Revenue. A letter from her childhood friend, Princess Yuna, sealed with red wax and unopened.*"
+    },
+    {
+     "id": "10c84ez",
+     "turn": "reply-turn-1",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*Her blue eyes flickered to the sealed letter on the vanity, then back to Guest.*\nIs there anything you'd like to do tonight, my lady? The palace will be quiet after this.\n*Her tone was polite. But her fingers tightened, just slightly, on her sleeve.*"
+    }
+   ]
+  },
+  {
+   "turnKey": "message-MESSAGE-8201378930837-BGcg",
+   "index": 5,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "p51eou",
+     "turn": "message-MESSAGE-8201378930837-BGcg",
+     "kind": "user",
+     "speaker": "나",
+     "avatar": "",
+     "text": "(전개 요청 · 너에게만 다른 규칙: Yu-ran이(가) 다른 사람들에게는 늘 지키던 원칙을 나에게만 슬쩍 어기는 장면을 보여줘. 누군가 그걸 지적하면 Yu-ran은(는) 아무 일 아니라는 듯 부정해.)"
+    }
+   ]
+  },
+  {
+   "turnKey": "reply-turn-2",
+   "index": 6,
+   "streaming": false,
+   "entries": [
+    {
+     "id": "146e6ah",
+     "turn": "reply-turn-2",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*Her expression didn't change, but something behind her eyes softened for half a breath before she caught it and locked it away again. She stepped closer to Guest, close enough that her silver-white hair brushed against Guest's shoulder.*\nYou should rest early, my lady. The road to Cheongun Palace is long, and the mountain paths are... unpredictable.\n*She reached out and gently adjusted a fold in Guest's sleeve, a gesture so practiced it looked like breathing. Her fingertips lingered a moment longer than necessary.*"
+    },
+    {
+     "id": "1bnvzxa",
+     "turn": "reply-turn-2",
+     "kind": "narration",
+     "speaker": "나레이션",
+     "avatar": "",
+     "text": "*The candle on the vanity flickered. In the warm light, Guest's face looked almost peaceful, like someone who hadn't just been sold to monsters. Yu-ran studied that face with an expression she would never let anyone else see. Something tender and aching, like watching a bird being handed over to a cat.*"
+    },
+    {
+     "id": "7wazpw",
+     "turn": "reply-turn-2",
+     "kind": "char",
+     "speaker": "Yu-ran",
+     "avatar": "https://image.zeta-ai.io/profile-image/77257211-9499-4e23-8024-fcc2778104c6/c7e49a84-55bd-4797-be9d-2b5ca8756b09/9e0ed214-5067-4826-b523-6242563f9574.png?w=64&q=75&f=webp",
+     "text": "*She turned away quickly, busying herself with straightening the already-straight bedding.*\nI heard the head servant there is... exceptional. Swan yokai, they say. Beautiful beyond compare.\n*A pause. Her voice stayed perfectly even.*\nAnd Lady Seol-hui has been there for a thousand years. She knows the palace intimately. She knows *him* intimately.\n*She smoothed a wrinkle in the silk blanket with mechanical precision.*\nYou'll be the youngest person in that palace, my lady. The only human.\n*The words sat in the air like smoke. Yu-ran didn't look up.*\nIf you need anything tonight... I'm here.\n*Her jaw tightened almost imperceptibly. Almost.*"
+    }
+   ]
+  }
+ ]
+}
