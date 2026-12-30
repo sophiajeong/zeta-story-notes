@@ -22,7 +22,7 @@ em { color: var(--muted); }
 .brand { font-weight: 800; white-space: nowrap; }
 #roomSelect { flex: 1; min-width: 0; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
 
-.tabs { position: sticky; top: 50px; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 0 14px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { position: sticky; top: 50px; z-index: 5; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 0 14px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tabs button { font-size: 12.5px; border: none; background: transparent; color: var(--muted); padding: 8px 0; border-radius: 8px; font-weight: 600; }
 .tabs button.active { background: var(--accent-soft); color: #fff; }
 
@@ -51,8 +51,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .lines .line { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
 .lines .line:first-child { border-top: none; padding-top: 2px; }
 
-.cast-item { cursor: pointer; transition: border-color 0.15s; }
-.cast-item:hover { border-color: var(--accent); }
+.cast-item { transition: border-color 0.15s; }
+.cast-item:hover { border-color: rgba(124, 92, 255, 0.4); }
 .cast-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
 .bar { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; margin: 4px 0 3px; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), #c18bff); border-radius: 99px; }
@@ -119,3 +119,35 @@ button:disabled { opacity: 0.4; cursor: default; }
 .pattern .row-actions { margin-top: 8px; }
 .btn-wide { width: 100%; padding: 10px; border-radius: 12px; font-weight: 700; }
 .directive { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 6px; margin-right: 4px; border-radius: 6px; background: #ff9f5c; color: #1b1433; }
+
+/* v1.1 */
+.badge:not(:empty) { display: inline-block; min-width: 16px; margin-left: 3px; padding: 0 4px; border-radius: 99px; background: #ff9f5c; color: #1b1433; font-size: 10.5px; line-height: 16px; vertical-align: 1px; }
+.memory { border-color: rgba(124, 92, 255, 0.4); }
+.memories li { display: flex; gap: 6px; align-items: flex-start; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
+.memories li::before { content: '•'; color: #b8a6ff; }
+.memory .toolbar { margin-top: 8px; }
+.memory .btn-wide { margin: 2px 0 6px; }
+.btn-wide.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.small { font-size: 12px; padding: 4px 10px; }
+.rel-chip { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 6px; background: rgba(255, 120, 170, 0.18); color: #ffb3cf; font-size: 11px; font-weight: 600; }
+.relation { margin: 4px 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); }
+.rel-row { display: flex; align-items: center; gap: 6px; }
+.rel-row select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px; font-size: 12px; }
+.rel-row .icon { font-size: 15px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; }
+.rel-stage { flex: 1; text-align: center; color: #ffb3cf; }
+.rel-dots { display: flex; gap: 4px; margin: 6px 0 2px; }
+.rel-dots i { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); }
+.rel-dots i.on { background: linear-gradient(90deg, #ff7aa8, #c18bff); }
+.rel-log { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.pin { font-size: 12px; opacity: 0.45; align-self: flex-start; }
+.pin:hover { opacity: 1; }
+.issue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.issue-sum { margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+.issue-sum.hit { border-color: rgba(255, 159, 92, 0.55); }
+.issue-sum button { margin-top: 6px; }
+.issue-head { display: flex; align-items: center; gap: 5px; font-size: 12.5px; }
+.issue-head b { flex: 1; }
+.issue-icon { font-size: 15px; }
+.count { font-weight: 800; font-size: 16px; color: #ffb27a; }
+.issue-sum:not(.hit) .count { color: var(--muted); }
+.issue .say { font-size: 12.5px; margin: 6px 0 4px; }

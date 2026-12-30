@@ -1,9 +1,11 @@
-// 사이드 패널: chrome.storage에 쌓인 기록을 읽어 4개 탭으로 보여준다.
+// 사이드 패널: chrome.storage에 쌓인 기록을 읽어 6개 탭으로 보여준다.
 // 상태(state) → render() 단방향 구조. storage가 바뀌면 자동으로 다시 그린다.
 import { listRooms, loadRoom, roomKey, splitByChapter } from '../shared/store.js';
 import { CATEGORIES, TONES, drawThree, toChatInput, fillPrompt } from '../shared/patterns.js';
 import { characterStats, buildBriefing, relativeTime, truncate, toMarkdown, isDirective } from '../shared/analysis.js';
 import { THEMES, renderCard, canvasToBlob } from './card.js';
+import { ROUTES, DEFAULT_ROUTE, stageLabel } from '../shared/relations.js';
+import { ISSUE_TYPES, summarize, fixPrompt, memoryPrompt, toReport } from '../shared/diagnosis.js';
 
 const state = {
   tab: 'briefing',
@@ -95,7 +97,9 @@ function renderBriefing(room) {
   const lastLines = b.lastLines
     .map(
       (l) => `<li class="line">${avatarHtml(l.avatar, l.name)}
-        <div><div class="who">${escapeHtml(l.name)}</div><div class="say">${rich(truncate(l.text, 140))}</div></div></li>`
+        <div><div class="who">${escapeHtml(l.name)}${
+          room.relations?.[l.name] ? ` <span class="rel-chip">${escapeHtml(stageLabel(room.relations[l.name]))}</span>` : ''
+        }</div><div class="say">${rich(truncate(l.text, 140))}</div></div></li>`
     )
     .join('');
   return `
@@ -109,6 +113,7 @@ function renderBriefing(room) {
         <span class="muted">마지막 기록 ${relativeTime(b.lastSeen)}</span>
       </div>
     </section>
+    ${renderMemories(room)}
     ${b.lastScene ? `<section class="card"><div class="eyebrow">🎬 마지막 장면</div><p class="narr">${rich(truncate(b.lastScene, 320))}</p></section>` : ''}
     ${lastLines ? `<section class="card"><div class="eyebrow">💬 인물별 마지막 한마디</div><ul class="lines">${lastLines}</ul></section>` : ''}
     ${b.lastUser ? `<section class="card mine"><div class="eyebrow">🙋 내가 마지막으로 한 말</div><p>${rich(truncate(b.lastUser, 200))}</p></section>` : ''}
@@ -188,23 +193,133 @@ function renderDeck(room) {
     <button class="btn-wide" data-action="redraw">🎲 다시 뽑기</button>`;
 }
 
+/** 🧷 기억 노트: AI가 잊으면 안 되는 설정을 고정해 두고, 필요할 때 한 번에 상기시킨다 */
+function renderMemories(room) {
+  const memories = room.memories || [];
+  return `<section class="card memory">
+    <div class="eyebrow">🧷 기억 노트 <span class="muted small">AI가 잊으면 안 되는 설정</span></div>
+    ${
+      memories.length
+        ? `<ul class="memories">${memories
+            .map(
+              (m) => `<li><span class="grow">${escapeHtml(m.text)}</span>
+                <button class="icon small" data-action="remove-memory" data-id="${m.id}" title="삭제">✕</button></li>`
+            )
+            .join('')}</ul>`
+        : `<p class="muted small">예) "나와 유란은 초등학교 동창이다" · 채팅 말풍선의 📌을 누르면 바로 고정돼요.</p>`
+    }
+    <div class="toolbar">
+      <input id="memoryInput" placeholder="설정 한 줄 추가">
+      <button data-action="add-memory">추가</button>
+    </div>
+    <button class="btn-wide primary" data-action="recall-memory">🧷 기억 되살리기 → 입력창</button>
+    <p class="muted small">캐릭터가 처음 보는 사람처럼 굴 때, 기억 노트와 관계 단계를 묶은 지시문을 입력창에 넣어요.</p>
+  </section>`;
+}
+
+/** 💞 관계 단계: 루트(로맨스/우정/라이벌/가족) + 단계 + 계기 대사 일지 */
+function renderRelation(room, name) {
+  const rel = room.relations?.[name];
+  const routeKey = rel?.route || DEFAULT_ROUTE;
+  const route = ROUTES[routeKey];
+  const stage = rel?.stage ?? 0;
+  const dots = route.stages
+    .map((s, i) => `<i class="${i <= stage ? 'on' : ''}" title="${escapeHtml(s)}"></i>`)
+    .join('');
+  const log = (rel?.log || []).slice(-2).reverse();
+  const n = escapeHtml(name);
+  return `<div class="relation">
+    <div class="rel-row">
+      <select data-rel-route="${n}">${Object.entries(ROUTES)
+        .map(([k, r]) => `<option value="${k}" ${k === routeKey ? 'selected' : ''}>${r.label}</option>`)
+        .join('')}</select>
+      <button class="icon" data-rel-step="-1" data-name="${n}" ${stage <= 0 ? 'disabled' : ''} title="한 단계 내리기">−</button>
+      <b class="rel-stage">${escapeHtml(route.stages[stage])}</b>
+      <button class="icon" data-rel-step="1" data-name="${n}" ${stage >= route.stages.length - 1 ? 'disabled' : ''} title="한 단계 올리기">＋</button>
+    </div>
+    <div class="rel-dots">${dots}</div>
+    ${log
+      .map(
+        (l) => `<div class="rel-log"><span class="tag">${relativeTime(l.at)} → ${escapeHtml(ROUTES[l.route].stages[l.stage])}</span>${
+          l.text ? `계기: ${rich(truncate(l.text, 70))}` : ''
+        }</div>`
+      )
+      .join('')}
+  </div>`;
+}
+
 function renderCast(room) {
   const cast = characterStats(room.entries);
   if (!cast.length) return emptyState();
-  return `<p class="hint">최근에 등장한 순서예요. 인물을 누르면 그 인물의 대사만 모아 볼 수 있어요.</p>
+  return `<p class="hint">최근에 등장한 순서예요. 관계 단계를 올리면 <b>그 인물의 최근 대사가 계기</b>로 기록돼요. 연애가 아니어도 괜찮아요, 우정 루트도 있어요.</p>
   <ul class="cast">${cast
     .map(
-      (c) => `<li class="card cast-item" data-speaker="${escapeHtml(c.name)}">
+      (c) => `<li class="card cast-item">
         <div class="cast-head">${avatarHtml(c.avatar, c.name, 44)}
           <div class="grow"><div class="who big">${escapeHtml(c.name)}</div>
           <div class="bar"><i style="width:${Math.round(c.share * 100)}%"></i></div>
           <div class="muted small">대사 ${c.lines}회 · 비중 ${Math.round(c.share * 100)}%</div></div>
+          <button class="small" data-show-lines="${escapeHtml(c.name)}">대사 보기</button>
         </div>
+        ${renderRelation(room, c.name)}
         <div class="quote"><span class="tag">첫 대사</span>${rich(truncate(c.first.text, 90))}</div>
         ${c.lines > 1 ? `<div class="quote"><span class="tag">최근</span>${rich(truncate(c.last.text, 90))}</div>` : ''}
       </li>`
     )
     .join('')}</ul>`;
+}
+
+/** 🩺 진단: 플레이 테스트 분석의 4분류(선택지/결과 연결/기억/정보 공개)를 제품 안에서 */
+function renderHealth(room) {
+  if (!room.entries.length) return emptyState();
+  const byType = summarize(room);
+  const total = Object.values(byType).reduce((s, l) => s + l.length, 0);
+  const grid = Object.entries(ISSUE_TYPES)
+    .map(([k, t]) => {
+      const list = byType[k];
+      const auto = list.filter((i) => i.source === 'auto').length;
+      const user = list.length - auto;
+      return `<div class="card issue-sum ${list.length ? 'hit' : ''}">
+        <div class="issue-head"><span class="issue-icon">${t.icon}</span><b>${t.label}</b><span class="count">${list.length}</span></div>
+        <div class="muted small">${t.desc}</div>
+        <div class="muted small">자동 ${auto} · 내가 표시 ${user}</div>
+        <button class="small ${list.length ? 'primary' : ''}" data-fix="${k}">${t.fixLabel}</button>
+      </div>`;
+    })
+    .join('');
+  const items = Object.entries(byType)
+    .flatMap(([k, list]) => list.map((i) => ({ ...i, type: k })))
+    .sort((a, b) => room.entries.findIndex((e) => e.id === b.entryId) - room.entries.findIndex((e) => e.id === a.entryId))
+    .slice(0, 12);
+  return `
+    <p class="hint">이야기가 재미없어지는 순간을 <b>4가지 유형</b>으로 나눠 잡아요. 자동 감지에 더해, 채팅 말풍선의 ⚑로 직접 표시할 수 있어요.</p>
+    <div class="issue-grid">${grid}</div>
+    <div class="toolbar"><b class="grow">최근 감지 ${total ? `(${total})` : ''}</b>
+      <button class="small" data-action="export-report">⬇︎ 리포트</button></div>
+    ${
+      items.length
+        ? `<ul class="issues">${items
+            .map(
+              (i) => `<li class="card issue">
+                <div class="cast-head"><span class="tag">${ISSUE_TYPES[i.type].icon} ${ISSUE_TYPES[i.type].label}</span>
+                  <span class="muted small grow">${i.source === 'auto' ? '자동 감지' : '내가 표시'}</span>
+                  ${i.source === 'user' ? `<button class="icon small" data-unflag="${i.type}" data-id="${i.entryId}" title="표시 해제">✕</button>` : ''}</div>
+                <div class="say"><b>${escapeHtml(i.speaker)}</b> · ${rich(truncate(i.text, 120))}</div>
+                ${i.reason ? `<div class="muted small">${escapeHtml(i.reason)}</div>` : ''}
+                <div class="row-actions"><button class="small" data-fix="${i.type}" data-id="${i.entryId}">${ISSUE_TYPES[i.type].fixLabel}</button></div>
+              </li>`
+            )
+            .join('')}</ul>`
+        : `<div class="empty"><div class="big">🌿</div><p>지금까지 감지된 문제가 없어요.</p></div>`
+    }`;
+}
+
+/** 탭 옆 배지: 진단 건수 */
+function updateHealthBadge(room) {
+  const badge = $('#healthBadge');
+  if (!badge) return;
+  const n = room ? Object.values(summarize(room)).reduce((s, l) => s + l.length, 0) : 0;
+  badge.textContent = n ? String(n) : '';
 }
 
 function renderLog(room) {
@@ -242,8 +357,9 @@ function renderLog(room) {
           ${e.kind === 'char' ? avatarHtml(e.avatar, e.speaker, 28) : ''}
           <div class="grow">
             ${e.kind === 'char' ? `<div class="who">${escapeHtml(e.speaker)}</div>` : ''}
-            <div class="say">${isDirective(e.text) ? "<span class=\"directive\">🎲 전개 카드</span>" : ""}${rich(e.text)}</div>
+            <div class="say">${isDirective(e.text) ? "<span class=\"directive\">📝 지시문</span>" : ""}${rich(e.text)}</div>
           </div>
+          <button class="icon pin" data-pin="${e.id}" title="기억 노트에 고정">📌</button>
           <button class="icon star ${bookmarked.has(e.id) ? 'on' : ''}" data-bookmark="${e.id}" title="명장면 저장">${
             bookmarked.has(e.id) ? '★' : '☆'
           }</button>
@@ -281,15 +397,18 @@ function render() {
     view.innerHTML = emptyState();
     return;
   }
-  const renderers = { briefing: renderBriefing, cast: renderCast, log: renderLog, deck: renderDeck, scenes: renderScenes };
+  updateHealthBadge(room);
+  const renderers = { briefing: renderBriefing, cast: renderCast, log: renderLog, deck: renderDeck, scenes: renderScenes, health: renderHealth };
   // 입력창 포커스/커서 유지 (새 대사가 들어와 다시 그려도 타이핑이 끊기지 않게)
-  const keepIds = ['search', 'deckMe', 'chapterTitle'];
+  const keepIds = ['search', 'deckMe', 'chapterTitle', 'memoryInput'];
   const focusedId = keepIds.includes(document.activeElement?.id) ? document.activeElement.id : null;
   const draft = $('#chapterTitle')?.value;
+  const memoryDraft = $('#memoryInput')?.value;
   const focused = !!focusedId;
   const caret = focused ? document.activeElement.selectionStart : null;
   view.innerHTML = renderers[state.tab](room);
   if (draft && $('#chapterTitle')) $('#chapterTitle').value = draft;
+  if (memoryDraft && $('#memoryInput')) $('#memoryInput').value = memoryDraft;
   if (focused && $(`#${focusedId}`)) {
     const s = $(`#${focusedId}`);
     s.focus();
@@ -347,7 +466,15 @@ view.addEventListener('input', (e) => {
   }
 });
 
+view.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'memoryInput') view.querySelector('[data-action="add-memory"]').click();
+});
+
 view.addEventListener('change', (e) => {
+  if (e.target.dataset.relRoute) {
+    chrome.runtime.sendMessage({ type: 'ZSN_SET_RELATION', roomId: state.roomId, name: e.target.dataset.relRoute, patch: { route: e.target.value } });
+    return;
+  }
   if (e.target.id === 'deckChar') {
     state.deck.char = e.target.value;
     render();
@@ -372,11 +499,51 @@ async function insertToChat(text) {
 }
 
 view.addEventListener('click', async (e) => {
-  const castItem = e.target.closest('.cast-item');
-  if (castItem) {
-    state.speakerFilter = castItem.dataset.speaker;
+  const showLines = e.target.closest('[data-show-lines]');
+  if (showLines) {
+    state.speakerFilter = showLines.dataset.showLines;
     state.tab = 'log';
     render();
+    return;
+  }
+  // 💞 관계 단계 올리기/내리기
+  const relStep = e.target.closest('[data-rel-step]');
+  if (relStep) {
+    const name = relStep.dataset.name;
+    const cur = state.room.relations?.[name]?.stage ?? 0;
+    await chrome.runtime.sendMessage({ type: 'ZSN_SET_RELATION', roomId: state.roomId, name, patch: { stage: cur + Number(relStep.dataset.relStep) } });
+    toast('💞 관계 단계를 바꿨어요. 최근 대사가 계기로 기록됐어요');
+    return;
+  }
+  // 📌 대사를 기억 노트에 고정
+  const pin = e.target.closest('[data-pin]');
+  if (pin) {
+    const entry = state.room.entries.find((x) => x.id === pin.dataset.pin);
+    const said = entry.text.replace(/\*[^*]*\*/g, ' ').replace(/\s+/g, ' ').trim() || entry.text.replace(/\*/g, '');
+    const text = `${entry.kind === 'char' ? `${entry.speaker}: ` : ''}${said.slice(0, 140)}`;
+    await chrome.runtime.sendMessage({ type: 'ZSN_ADD_MEMORY', roomId: state.roomId, text, entryId: entry.id });
+    toast('📌 기억 노트에 고정했어요');
+    return;
+  }
+  // 🩺 진단: 고치는 한 줄 넣기
+  const fix = e.target.closest('[data-fix]');
+  if (fix) {
+    const type = fix.dataset.fix;
+    if (type === 'choice') {
+      state.tab = 'deck';
+      state.deck.hand = drawThree(state.deck.category);
+      render();
+      toast('🎲 전개 카드로 다음 장면을 골라 보세요');
+      return;
+    }
+    const issue = state.room.entries.find((x) => x.id === fix.dataset.id) || [...state.room.entries].reverse().find((x) => x.kind === 'char');
+    insertToChat(fixPrompt(type, state.room, issue));
+    return;
+  }
+  const unflag = e.target.closest('[data-unflag]');
+  if (unflag) {
+    const entry = state.room.entries.find((x) => x.id === unflag.dataset.id) || { id: unflag.dataset.id };
+    await chrome.runtime.sendMessage({ type: 'ZSN_TOGGLE_FLAG', roomId: state.roomId, issueType: unflag.dataset.unflag, entry });
     return;
   }
   const deckCat = e.target.closest('[data-deck-cat]');
@@ -403,6 +570,19 @@ view.addEventListener('click', async (e) => {
   if (!action) return;
   const id = action.dataset.id;
   if (action.dataset.action === 'open-card') openCard(id);
+  if (action.dataset.action === 'add-memory') {
+    const text = $('#memoryInput').value;
+    if (!text.trim()) return;
+    await chrome.runtime.sendMessage({ type: 'ZSN_ADD_MEMORY', roomId: state.roomId, text });
+    $('#memoryInput').value = '';
+  }
+  if (action.dataset.action === 'remove-memory') {
+    await chrome.runtime.sendMessage({ type: 'ZSN_REMOVE_MEMORY', roomId: state.roomId, memoryId: id });
+  }
+  if (action.dataset.action === 'recall-memory') insertToChat(memoryPrompt(state.room));
+  if (action.dataset.action === 'export-report') {
+    download(`${safeName(state.room.title)}_진단리포트.md`, new Blob([toReport(state.room)], { type: 'text/markdown' }));
+  }
   if (action.dataset.action === 'redraw') {
     state.deck.hand = drawThree(state.deck.category);
     render();
