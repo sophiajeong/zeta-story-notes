@@ -1,0 +1,50 @@
+.zsn-star {
+  position: fixed;
+  z-index: 2147483000;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(30, 27, 46, 0.92);
+  color: #c9b8ff;
+  font-size: 15px;
+  line-height: 26px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition: opacity 0.12s, transform 0.12s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.zsn-star.zsn-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+.zsn-star:hover {
+  background: #6b4eff;
+  color: #fff;
+}
+.zsn-star.zsn-saved {
+  color: #ffd45c;
+}
+.zsn-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  z-index: 2147483001;
+  transform: translate(-50%, 8px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 18, 32, 0.95);
+  color: #fff;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.zsn-toast.zsn-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
